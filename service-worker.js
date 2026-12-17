@@ -1,5 +1,5 @@
 // オフライン対応（build.py が service-worker.js を作る。CACHE_VERSION は中身から自動で決まる）
-var CACHE_VERSION = '502065f18f';
+var CACHE_VERSION = 'bed450a720';
 var CORE = 'karaage-core-' + CACHE_VERSION, FONTS = 'karaage-fonts-v1';
 var PRECACHE = ["./", "index.html", "assets/logo.png", "assets/icons/manifest.webmanifest", "assets/icons/favicon.ico", "assets/icons/favicon-32x32.png", "assets/icons/favicon-16x16.png", "assets/icons/apple-touch-icon.png", "assets/icons/icon-192x192.png", "assets/icons/icon-512x512.png", "assets/chef/annoyed.png", "assets/chef/attentive.png", "assets/chef/confused.png", "assets/chef/deadpan.png", "assets/chef/defeated.png", "assets/chef/nervous.png", "assets/chef/relieved.png", "assets/chef/scheming.png", "assets/chef/shocked.png"];
 

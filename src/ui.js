@@ -77,12 +77,16 @@
       return '<i class="' + c + '">' + esc(t) + '</i>';
     }).join('') + '</span>' : '';
   }
-  // 状態の札：毎回変わる素材の状態。別枠で表示
+  // しょうゆの今日の状態：行の中に小さく出す
   function states(arr) {
-    return arr && arr.length ? '<span class="sts"><em>今日の状態</em><b class="sbr"></b>' + arr.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</span>' : '';
+    return arr && arr.length ? '<span class="today sm"><b>今日のしょうゆ</b>' + arr.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</span>' : '';
   }
   function card(act, v, name, on, eff, st, disabled) {
-    return '<button class="card' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '"' + (disabled ? ' disabled' : '') + '><b>' + esc(name) + '</b>' + tags(eff) + states(st) + '</button>';
+    return '<button class="card' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '"' + (disabled ? ' disabled' : '') + '><b>' + esc(name) + '</b>' + tags(eff) + '</button>';
+  }
+  // 今日の状態：選んでいる素材の分だけ、札の格子の下の決まった場所に出す（札の大きさは変えない）
+  function today(name, arr) {
+    return '<div class="today"><b>今日の' + esc(name) + '</b>' + (arr && arr.length ? arr.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') : '<i>ふだんどおり</i>') + '</div>';
   }
   // 段階の両端：左端と右端に何が起きるかを、グラデーションの帯でつなぐ
   // 段階：右へ行くほど何が増え／減るかだけを示す（向きは一方向にそろえる）
@@ -99,17 +103,20 @@
     var rc = S.rc, h = '';
     switch (S.step) {
       case 0:
+        // ひよりの事情（背景）は本人の言葉のまま吹き出しに。ねらう所は3つの帯で見せる
         h += '<div class="intro"><h2 class="logo"><img src="assets/logo.png" alt="金賞じゃないからあげってあるんだろうか。"></h2></div>' +
-          '<div class="panel rule"><div class="rwho"><div class="rface">' + chefSVG('attentive') + '</div><b class="cname">' + CHEF_NAME + '</b></div><div class="rbody"><h2>ルール</h2><ul class="desc">' +
-          '<li>おいしいからあげを作ろう！</li>' +
-          '<li>おいしすぎると金賞が与えられてしまう！金賞になんてなったら人気店になっちゃって大変！働きたくない！</li>' +
-          '<li>でもまずいものも出せない！お店潰れちゃう！</li></ul></div></div>';
+          '<div class="panel rule"><div class="rtalk"><div class="rwho"><div class="rface">' + chefSVG('attentive') + '</div><b class="cname">' + CHEF_NAME + '</b></div>' +
+          '<div class="rsay"><p class="em">おいしいからあげを作ろう！</p>' +
+          '<p>おいしすぎると金賞が与えられてしまう！金賞になんてなったら人気店になっちゃって大変！働きたくない！</p>' +
+          '<p>でもまずいものも出せない！お店潰れちゃう！</p></div></div>' +
+          '<div class="aim"><div class="zones"><span class="z-ng">提供不能</span><span class="z-ok">無冠</span><span class="z-gold">金賞</span></div>' +
+          '<div class="under"><span>まずい</span><b>ここをねらう</b><span>おいしすぎ</span></div></div></div>';
         break;
       case 1:
         h += '<div class="panel"><h3>肉</h3><div class="grid2">' + Object.keys(D.meats).map(function (k) {
           var noSkin = rc.prep.skin && D.meats[k].skin && T.meat[k + '_noskin']; // 皮を取ると「皮パリッ」は出さない
-          return card('meat', k, D.meats[k].name, rc.meat === k, noSkin ? T.meat[k + '_noskin'] : T.meat[k], KG.meatTags(S.cond.meats[k]));
-        }).join('') + '</div>';
+          return card('meat', k, D.meats[k].name, rc.meat === k, noSkin ? T.meat[k + '_noskin'] : T.meat[k]);
+        }).join('') + '</div>' + today(D.meats[rc.meat].name, KG.meatTags(S.cond.meats[rc.meat]));
         var free = formOf() === 'free';
         h += '<h3>切る大きさ</h3>' + seg('size', D.sizes.map(function (s) { return { n: s.name }; }), rc.size, !free) + axis('size');
         h += '<h3>下処理</h3><div class="grid2">' + D.preps.map(function (p) {
@@ -129,16 +136,16 @@
         break;
       case 3:
         h += '<div class="panel"><h3>粉</h3><div class="grid2">' + Object.keys(D.powders).map(function (k) {
-          return card('powder', k, D.powders[k].name, rc.powder === k, T.powder[k], KG.powderTags(S.cond.powders[k]));
-        }).join('') + '</div>';
+          return card('powder', k, D.powders[k].name, rc.powder === k, T.powder[k]);
+        }).join('') + '</div>' + today(D.powders[rc.powder].name, KG.powderTags(S.cond.powders[rc.powder]));
         h += '<h3>衣の量</h3>' + seg('coatAmt', D.coatAmts.map(function (c) { return { n: c.name }; }), rc.coatAmt) + axis('coatAmt');
         h += '<h3>付け方</h3><div class="grid2">' + D.coatMethods.map(function (c) { return card('coatMethod', c.id, c.name, rc.coatMethod === c.id, T.coatMethod[c.id]); }).join('') + '</div>';
         h += '<h3>そのほか</h3><div class="grid2">' + card('egg', 1, '溶き卵', rc.egg, T.egg) + card('shake', 1, '余分な粉をはたく', rc.shake, T.shake) + '</div></div>';
         break;
       case 4:
         h += '<div class="panel"><h3>油</h3><div class="grid2">' + Object.keys(D.oils).map(function (k) {
-          return card('oil', k, D.oils[k].name, rc.oil === k, T.oil[k], KG.oilTags(S.cond.oils[k]));
-        }).join('') + '</div>';
+          return card('oil', k, D.oils[k].name, rc.oil === k, T.oil[k]);
+        }).join('') + '</div>' + today(D.oils[rc.oil].name, KG.oilTags(S.cond.oils[rc.oil]));
         h += '<h3>油温</h3>' + seg('temp', D.temps.map(function (t) { return { n: t + '℃' }; }), rc.temp) + axis('temp');
         h += '<h3>一度に揚げる量</h3>' + seg('count', D.counts.map(function (c) { return { n: c.name }; }), rc.count) + axis('count') + '</div>';
         break;
@@ -154,7 +161,7 @@
         h += '<h3>付け合わせ</h3><div class="grid2">' + Object.keys(D.garnishes).map(function (k) { return card('garnish', k, D.garnishes[k].name, rc.garnish === k, T.garnish[k]); }).join('') + '</div></div>';
         break;
       case 8:
-        h += '<div class="panel done"><h2>完成！</h2><p class="note">盛り付け完了！提供しよう。</p></div>';
+
         break;
       case 9:
         h += resultHTML();
@@ -167,22 +174,38 @@
     var R = S.result, a = KG.byId(R.category), h = '', ok = R.outcome !== 'unservable';
     var line = R.chefLine;
     // 結果と料理人の一言（常に表示）
-    var cls = R.outcome === 'gold' ? 'rb-gold' : R.outcome === 'mukan' ? 'rb-mukan' : 'rb-ng';
+    // 審査票：判子と料理人の一言、要点（原因か分かれ目を一つ）だけを先に見せ、残りは「審査票をめくる」にしまう
+    var cls = R.outcome === 'gold' ? 's-gold' : R.outcome === 'mukan' ? 's-mukan' : 's-ng';
     var big = R.outcome === 'gold' ? '金賞' : R.outcome === 'mukan' ? '無冠' : '提供不能';
-    var sub = R.outcome === 'gold' ? '受賞してしまいました……' : R.outcome === 'mukan' ? '受賞を回避しつつ、お客さんは満足！' : 'これは店に出せない。';
-    h += '<div class="result-banner ' + cls + '"><div class="big">' + big + '</div><div class="sub">' + sub + '</div>' +
-      '<div class="rchef"><div class="rface">' + chefSVG(line.face) + '</div><div class="rbub"><b class="cname">' + CHEF_NAME + '</b>' + esc(line.text) + '</div></div></div>';
-    // A. 審査部門
-    // 提供不能の理由
-    // 提供不能：理由と失敗した工程を一枚にまとめる
-    if (!ok) h += '<div class="panel"><h3>店に出せなかった理由</h3><ul class="desc">' + R.servable.reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + failHTML(R) + '</div>';
-    // B. 部門内で評価された特徴
-    // C. 判定の分かれ目
-    if (ok) h += judgeHTML(R, a);
+    h += '<div class="panel sheet"><div class="stampmk ' + cls + '">' + big + '</div>' +
+      '<div class="sh-h"><h2>審査票</h2>' + (ok && a ? '<span>' + esc(a.name) + '</span>' : '') + '</div>' +
+      '<div class="rchef"><div class="rface">' + chefSVG(line.face) + '</div><div class="rbub"><b class="cname">' + CHEF_NAME + '</b>' + esc(line.text) + '</div></div>' +
+      '<div class="sh-brief">' + briefHTML(R, a) + '</div>';
     if (R.outcome === 'gold' && R.newAward) h += '<div class="reveal"><b>部門に判定基準が記録されました</b></div>';
-    // 詳しい審査結果（折り畳み）
-    h += '<div class="panel"><h3>審査員のメモ</h3><ul class="desc">' + KG.describe(R.F, S.rc).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + karteHTML(R) + '</div>';
+    h += '<details class="sheet-more"><summary>審査票をめくる</summary>';
+    if (!ok) h += '<div class="panel">' + failHTML(R) + '</div>';
+    if (ok) h += judgeHTML(R, a);
+    h += '<div class="panel"><h4 class="jh">審査員のメモ</h4><ul class="desc">' + KG.describe(R.F, S.rc).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + karteHTML(R) + '</div>';
+    h += '</details></div>';
     h += reviewHTML(S.rc);
+    return h;
+  }
+
+  // 審査票の要点：提供不能なら理由と直し方を一つ、店に出せたら結論の一行と分かれ目を一つ
+  function briefHTML(R, a) {
+    var h = '';
+    if (R.outcome === 'unservable') {
+      h += '<h4>店に出せなかった理由</h4><ul class="desc">' + R.servable.reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      var F = R.fail;
+      if (F && F.fixes.length) h += '<h4>こうすれば店に出せた</h4>' + byStepHTML(F.fixes.slice(0, 1));
+      else if (F && F.combo) h += '<h4>こうすれば店に出せた（両方とも）</h4>' + byStepHTML(F.combo);
+      return h;
+    }
+    var gold = R.outcome === 'gold', E = R.explain || { keyFlips: [] }, KF = E.keyFlips || [];
+    var miss = R.award.items.filter(function (x) { return x.w > 0 && !x.met; });
+    var blocks = gold ? [] : KG.blockList(R.F, R.category);
+    h += '<p class="verdict">' + (gold ? '金賞の基準をすべて満たしてしまいました。' : miss.length ? '金賞の基準のうち ' + miss.length + ' つを満たしていません。' : '基準はすべて満たしましたが、気になる欠点があり、金賞になりませんでした。') + '</p>';
+    if (KF.length) h += '<h4>こうしていれば' + (gold ? '無冠' : '金賞') + 'だった</h4>' + oneStepHTML(KF[0].step, KF[0].text);
     return h;
   }
 
@@ -322,12 +345,15 @@
       '<div class="progress"><i style="width:' + (won / KG.AWARDS.length * 100) + '%"></i></div>' +
       '<div class="stats"><div><b>' + st.plays + '</b><span>調理回数</span></div><div><b>' + st.unawardedSuccesses + '</b><span>無冠</span></div><div><b>' + st.awardsReceived + '</b><span>金賞</span></div><div><b>' + st.unservableResults + '</b><span>提供不能</span></div></div></div>';
     var filters = [{ v: 'all', n: 'すべて' }].concat(Object.keys(KG.GROUPS).map(function (g) { return { v: g, n: KG.GROUPS[g] }; }));
-    h += '<div class="panel">' + seg('encf', filters, S.encFilter);
-    KG.AWARDS.filter(function (a) { return S.encFilter === 'all' || a.group === S.encFilter; }).forEach(function (a) {
-      var w = aw[a.id];
-      h += '<div class="enc-item' + (w ? ' won' : '') + '"><div class="nm"><span>' + a.name + '</span><span class="badge">' + (w ? '金賞受賞済み' : '未受賞') + '</span></div><div class="tx">' + (w ? criteriaHTML(a.id) : '判定基準：未判明') + '</div></div>';
-    });
-    h += '</div>';
+    // メダルの棚：取った部門は金のメダル。選んだ部門の基準を上の札に出す
+    var list = KG.AWARDS.filter(function (a) { return S.encFilter === 'all' || a.group === S.encFilter; });
+    if (!list.some(function (a) { return a.id === S.encSel; })) S.encSel = (list.filter(function (a) { return aw[a.id]; })[0] || list[0]).id;
+    var sel = KG.byId(S.encSel), sw = aw[sel.id];
+    h += '<div class="panel">' + seg('encf', filters, S.encFilter) + '</div>';
+    h += '<div class="panel mdetail' + (sw ? ' won' : '') + '"><div class="nm">' + esc(sel.name) + '</div><div class="tx">' + (sw ? criteriaHTML(sel.id) : 'まだ金賞を取っていない。基準は金賞を取ると分かる。') + '</div></div>';
+    h += '<div class="shelf">' + list.map(function (a) {
+      return '<button class="medal' + (aw[a.id] ? ' won' : '') + (a.id === S.encSel ? ' on' : '') + '" data-act="encSel" data-v="' + a.id + '"><i class="md"></i><span>' + esc(a.name) + '</span></button>';
+    }).join('') + '</div>';
     return h;
   }
 
@@ -340,9 +366,9 @@
   // ---- 設定 ----
   function setHTML() {
     var st = S.save.settings;
-    var tg = function (k, label, note) { return '<div class="toggle"><div><div>' + label + '</div>' + (note ? '<div class="note">' + note + '</div>' : '') + '</div><button class="sw' + (st[k] ? ' on' : '') + '" data-act="set" data-v="' + k + '" aria-label="' + label + '"></button></div>'; };
-    var h = '<div class="panel"><h2>設定</h2>' + tg('reducedEffects', '演出を減らす', '泡・湯気・紙吹雪の粒と、画面の動きを減らします') +
-      '<div class="toggle"><div><div>記録の消去</div><div class="note">部門と統計をすべて消します</div></div><button class="small-btn danger" data-act="reset">消去</button></div></div>';
+    var h = '<div class="panel"><h2>設定</h2><div style="margin-bottom:8px"><div>演出</div><div class="note">泡・湯気・紙吹雪の粒と、画面の動き</div></div>' +
+      seg('setfx', [{ n: 'ふつう', v: 0 }, { n: '減らす', v: 1 }], st.reducedEffects ? 1 : 0) +
+      '<div class="toggle" style="margin-top:12px"><div><div>記録の消去</div><div class="note">部門と統計をすべて消します</div></div><button class="small-btn" data-act="reset">消去</button></div></div>';
     h += '<p class="disclaimer">本作はフィクションであり、実在の団体・大会とは関係ありません。</p>';
     return h;
   }
@@ -354,16 +380,20 @@
     document.body.classList.toggle('reduced', !!S.save.settings.reducedEffects);
     document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.view === S.view); });
     $steps.style.display = S.view === 'cook' ? '' : 'none';
+    // 調理中（肉〜完成）は、部門・コツ・設定を ≡ にしまう
+    document.getElementById('tabs').classList.toggle('cooking', S.view === 'cook' && S.step >= 1 && S.step <= 8);
+    closeMenu();
+    document.body.classList.toggle('at-title', S.view === 'cook' && S.step === 0);
     // タイトル画面では上部のロゴを出さない（画面中央に大きく出すため）
     var hl = document.querySelector('.hlogo'); if (hl) hl.style.visibility = S.view === 'cook' && S.step === 0 ? 'hidden' : '';
     setTimeout(setHdr, 0);
     if (S.view === 'cook') {
       // 開始画面では工程を出さない。工程は「肉」から1番
       $steps.style.display = S.step === 0 ? 'none' : '';
+      // 工程は伝票の欄のように、8つを1行に収める（スクロールしない）
       var vis = [1, 2, 3, 4, 5, 7, 8, 9];
-      $steps.innerHTML = vis.map(function (i, j) { return '<span class="step' + (i === S.step ? ' cur' : i < S.step ? ' done' : '') + '">' + (j + 1) + '. ' + STEP_NAMES[i] + '</span>'; }).join('');
-      var cur = $steps.children[vis.indexOf(S.step)];
-      var rt = document.getElementById('roomt'); if (rt) rt.textContent = S.step >= 1 && S.step <= 8 ? '室温 ' + S.cond.room + '℃' : ''; if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { } }
+      $steps.innerHTML = vis.map(function (i) { return '<span class="step' + (i === S.step ? ' cur' : i < S.step ? ' done' : '') + '">' + STEP_NAMES[i] + '</span>'; }).join('');
+      var rt = document.getElementById('roomt'); if (rt) rt.textContent = S.step >= 1 && S.step <= 8 ? '室温 ' + S.cond.room + '℃' : '';
       if (!document.getElementById('stage')) {
         $main.innerHTML = stageHTML() + '<div id="panel"></div>';
         scene = new KR.Scene(document.getElementById('cv'));
@@ -400,11 +430,30 @@
 
   // ---- 操作 ----
   function goStep(n) {
+    var dir = n < S.step ? 'slide-b' : 'slide-f';
     S.step = n;
     if (n === 9) judgeNow();
     render();
+    slideIn(document.getElementById('panel'), dir);
     window.scrollTo(0, 0);
   }
+  // 中身だけを滑り込ませる（下の帯や上の帯は動かさない）
+  function slideIn(el, dir) {
+    if (!el || S.save.settings.reducedEffects) return;
+    el.classList.remove('slide-f', 'slide-b'); void el.offsetWidth; el.classList.add(dir);
+  }
+  // ≡ のメニュー：部門・コツ・設定の札を出す
+  var $menuBtn = document.getElementById('menuBtn'), menuEl = null;
+  function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; $menuBtn.setAttribute('aria-expanded', 'false'); } }
+  $menuBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menuEl) { closeMenu(); return; }
+    menuEl = document.createElement('div'); menuEl.className = 'menupop';
+    menuEl.innerHTML = [['enc', '部門'], ['tips', 'コツ'], ['set', '設定']].map(function (x) { return '<button class="tab" data-menu="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+    menuEl.addEventListener('click', function (ev) { var b = ev.target.closest('[data-menu]'); if (!b) return; S.view = b.dataset.menu; render(); slideIn($main, 'slide-f'); window.scrollTo(0, 0); });
+    document.querySelector('header').appendChild(menuEl); $menuBtn.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('click', function (e) { if (menuEl && !menuEl.contains(e.target)) closeMenu(); });
 
   // ---- 料理人の一言 ----
   var CHEF_STEP = { 1: 'meat', 2: 'season', 3: 'coat', 4: 'oil', 5: 'fry' };
@@ -566,9 +615,11 @@
       case 'back': goStep(Math.max(0, S.step - 1)); return;
       case 'again': newGame(); S.view = 'cook'; goStep(1); window.scrollTo(0, 0); return;
       case 'totitle': newGame(); S.view = 'cook'; render(); window.scrollTo(0, 0); return;
-      case 'tocook': S.view = 'cook'; render(); return;
+      case 'tocook': S.view = 'cook'; render(); slideIn($main, 'slide-b'); return;
       case 'encf': S.encFilter = v; break;
       case 'encTab': S.encTab = v; break;
+      case 'encSel': S.encSel = v; break;
+      case 'setfx': S.save.settings.reducedEffects = +v === 1; S.save.settings.reducedEffectsSet = true; persist(); break;
       case 'set': S.save.settings[v] = !S.save.settings[v]; if (v === 'reducedEffects') S.save.settings.reducedEffectsSet = true; persist(); break;
       case 'reset': confirmModal('部門と統計をすべて消去します。よろしいですか？', function () { var keep = S.save.settings; S.save = freshSave(); S.save.settings = keep; persist(); render(); }); return;
       default: return;
@@ -582,8 +633,8 @@
     }
   });
 
-  document.querySelectorAll('.tab').forEach(function (b) {
-    b.addEventListener('click', function () { S.view = b.dataset.view; render(); window.scrollTo(0, 0); });
+  document.querySelectorAll('.tab[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { var was = S.view; S.view = b.dataset.view; render(); if (was !== S.view) slideIn($main, 'slide-f'); window.scrollTo(0, 0); });
   });
 
   function pull1(auto) {
