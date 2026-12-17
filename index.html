@@ -41,32 +41,33 @@
   --bg:#f7efe0; --paper:#fffaf1; --ink:#3b2a1a; --sub:#7a6450; --line:#e3d3ba;
   --accent:#c56f22; --accent-d:#9a5216; --gold:#c9970f; --gold-l:#f6e3a1;
   --ng:#b0412e; --ok:#2c7a68; --chip:#f1e4cd;
+  /* 素材：調理台の木（地）・伝票の紙（読む面）・焦げ茶の木（主なボタン・札）・揚げ色（選択・強調） */
+  --desk:#ead6b4; --slip:#fffdf7; --slip-line:#e4d2b3; --wood:#b98450; --wood-d:#5b3a1f; --wood-l:#d9b48a;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r-card:6px; --r-btn:4px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.08' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.26 0 0 0 0 0.1 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --ease:cubic-bezier(.2,0,0,1);
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+html,body{margin:0;padding:0;background:var(--desk) var(--grain);color:var(--ink)}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP",sans-serif; /* Webフォントが届かないとき：Apple→Windows→Android の順に代替 */font-size:15px;line-height:1.6;
   -webkit-text-size-adjust:100%;overflow-x:hidden;min-height:100vh;min-height:100dvh}
 button{font:inherit;color:inherit}
 #app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
-  padding-left:var(--safe-l);padding-right:var(--safe-r);background:var(--bg)}
-header{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(var(--safe-t) + 8px) 12px 6px;border-bottom:1px solid var(--line)}
+  padding-left:var(--safe-l);padding-right:var(--safe-r);background:var(--desk) var(--grain);position:relative}
+header{position:sticky;top:0;z-index:20;background:#f4e6cc var(--grain);padding:calc(var(--safe-t) + 8px) 12px 8px;border-bottom:3px solid var(--wood-d);box-shadow:inset 0 -1px 0 rgba(255,255,255,.35),0 2px 4px rgba(60,35,15,.18)}
 .titlebar{display:flex;align-items:center;gap:8px;min-width:0}
 .titlebar{justify-content:space-between}
 .titlebar h1{margin:0;line-height:0;flex-shrink:1;min-width:0}
 .hlogo{height:46px;width:auto;max-width:100%;display:block}
 h1 .hicon{width:24px;height:24px;vertical-align:-5px;margin-right:5px;border-radius:6px}
 .intro .logo{margin:8px 0 2px}
-.rule{display:flex;gap:12px;align-items:flex-start}
+.rule{display:block}
 .rwho{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;padding-top:2px}
 .rwho .rface{width:64px;height:64px}
 .rwho .cname{margin:0}
-.rbody{flex:1;min-width:0}
-.rule h2{font-size:17px;margin-top:2px}
-.rule .desc li{margin:6px 0;font-size:15px}
-.done h2{font-size:22px;text-align:center;margin:4px 0}
-.done .note{text-align:center}
 .cname{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#8B3A12;border-radius:6px;padding:0 6px;margin-right:6px;line-height:1.6}
 .rbub .cname{display:table;margin:0 0 3px}
 .cwhat{color:var(--accent)}
@@ -88,15 +89,22 @@ h1 .hicon{width:24px;height:24px;vertical-align:-5px;margin-right:5px;border-rad
 .intro .logo img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
 .titlebar h1 small{font-size:11px;font-weight:500;color:var(--sub);margin-left:4px}
 .tabs{display:flex;gap:4px;flex-shrink:0}
-.tab{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 9px;font-size:13px;min-height:32px;cursor:pointer}
-.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.steps{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:6px;padding-bottom:2px}
-.steps::-webkit-scrollbar{display:none}
-.step{flex:0 0 auto;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--sub);white-space:nowrap}
-.step.done{background:#e6d2ad;color:var(--ink)}
-.step.cur{background:var(--accent);color:#fff;font-weight:700}
-main{flex:1;padding:10px 12px 16px;min-width:0}
-.stagewrap{position:sticky;top:var(--hdr,84px);z-index:12;background:var(--bg);padding-bottom:4px;margin:0 -2px;padding-left:2px;padding-right:2px}
+.tab{border:0;background:linear-gradient(#c9935c,#a8743f) ;color:#fffaf0;border-radius:var(--r-btn);padding:4px 10px;font-size:13px;font-weight:700;min-height:34px;cursor:pointer;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.18),0 1px 2px rgba(60,35,15,.3);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tab.on{background:var(--wood-d);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.tab.menu{font-size:18px;padding:0 12px;line-height:1}
+.tabs .tab.menu{display:none}
+.tabs.cooking .tab[data-view]{display:none}
+.tabs.cooking .tab.menu{display:block}
+.menupop{position:absolute;right:12px;top:100%;margin-top:6px;z-index:30;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s2);background:var(--slip);border-radius:var(--r-card);box-shadow:0 4px 14px rgba(60,35,15,.3)}
+.menupop .tab{min-width:120px;text-align:left}
+.steps{display:grid;grid-template-columns:repeat(8,1fr);margin-top:var(--s2);background:var(--slip);border-radius:3px;box-shadow:0 1px 2px rgba(60,35,15,.2)}
+.step{font-size:11.5px;line-height:1;padding:7px 0;text-align:center;white-space:nowrap;color:#8a7158;border-left:1px dashed var(--slip-line)}
+.step:first-child{border-left:0}
+.step.done{color:var(--ink)}
+.step.cur{background:var(--accent);color:#fff;font-weight:900;border-radius:2px}
+main{flex:1;padding:var(--s3) var(--s3) var(--s4);min-width:0}
+.stagewrap{position:sticky;top:var(--hdr,84px);z-index:12;background:var(--desk) var(--grain);padding-bottom:4px;margin:0 -2px;padding-left:2px;padding-right:2px}
 .stagewrap.nostick{position:static}
 .chef{position:absolute;left:6px;bottom:6px;display:flex;align-items:flex-end;gap:4px;max-width:calc(100% - 12px);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
 .chef.show{opacity:1;transform:none}
@@ -140,30 +148,25 @@ details.more[open] summary{margin-bottom:4px}
 @keyframes cutin{0%{opacity:0;transform:translateX(-30%)}18%{opacity:1;transform:none}75%{opacity:1;transform:none}100%{opacity:0;transform:translateX(20%)}}
 .panel h3.need{color:var(--accent)}
 .panel h3.need::after{content:" ◀";}
-.stage{position:relative;width:100%;aspect-ratio:16/10;max-height:46vh;border-radius:14px;overflow:hidden;background:#3a2c22;box-shadow:0 2px 0 var(--line)}
+.stage{position:relative;width:100%;aspect-ratio:16/10;max-height:46vh;border-radius:var(--r-card);overflow:hidden;background:#3a2c22;box-shadow:0 2px 0 rgba(60,35,15,.25),0 3px 8px rgba(60,35,15,.15)}
 .stage canvas{display:block;width:100%;height:100%}
 .hud{position:absolute;left:8px;bottom:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
 .hud span{background:rgba(20,12,6,.55);color:#fff;font-size:11px;padding:1px 7px;border-radius:8px;white-space:nowrap}
-.gauges{display:none;margin-top:8px;background:#2b211a;border-radius:12px;height:84px;overflow:hidden}
-.roomt{font-size:10.5px;color:#a8957f;text-align:right;line-height:1.2;padding-top:2px;min-height:12px}
+.gauges{display:none;margin-top:8px;background:#2b211a;border-radius:var(--r-card);height:84px;overflow:hidden}
+.roomt{font-size:10.5px;color:#7a6450;text-align:right;line-height:1.2;padding-top:2px;min-height:12px}
 .gauges.show{display:block}
 .gauges canvas{display:block;width:100%;height:100%}
 ul.crit{margin:4px 0 0;padding-left:1.2em}
 ul.crit li{margin:1px 0}
-.hint{font-size:12.5px;color:#7a4a1c;background:#fbefdc;border-radius:8px;padding:5px 9px;margin-top:6px;line-height:1.5}
+.hint{font-size:12.5px;color:#7a4a1c;background:#fbefdc;border-radius:var(--r-btn);padding:5px 9px;margin-top:6px;line-height:1.5}
 .hint div+div{margin-top:2px}
 .srow .nm small{display:block;font-size:11px;color:#9a6a3a;line-height:1.35}
 .tgs{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
 .tg{font-style:normal;font-size:11px;line-height:1.5;padding:0 6px;border-radius:6px;white-space:nowrap;background:#eeeae4;color:#5b5148}
 .tg.up{background:#fbe0c8;color:#9a4a10}
 .tg.dn{background:#d9e6f3;color:#2a5680}
-.sts{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin-top:5px;padding:3px 5px;border:1.5px dashed #6aa58a;border-radius:8px;background:#eef8f2}
-.sts em{font-style:normal;font-size:10px;font-weight:900;color:#fff;background:#4f9277;border-radius:5px;padding:0 5px;line-height:1.6}
-.sts i{font-style:normal;font-size:11px;color:#245c46;white-space:nowrap}
-.sts .sbr{flex-basis:100%;height:0}
 .srow .nm .tgs{margin-top:2px}
 .card span.tgs,.srow span.tgs{display:flex;font-size:11px;color:inherit}
-.card span.sts,.srow span.sts{display:flex;font-size:11px}
 .axis{display:flex;align-items:center;gap:6px;margin-top:5px}
 .axis .bar{position:relative;flex:0 0 34%;height:6px;border-radius:3px;background:linear-gradient(90deg,#f1e4cd,var(--accent));margin-right:8px}
 .axis .bar::after{content:"";position:absolute;right:-7px;top:-4px;border-left:8px solid var(--accent);border-top:7px solid transparent;border-bottom:7px solid transparent}
@@ -210,24 +213,24 @@ ul.crit li{margin:1px 0}
 .meter .cells i.m.on{background:var(--ok)}.meter .cells i.g.on{background:var(--gold)}
 .meter .cells b{color:var(--ink);font-size:14px;line-height:1}
 .mtext{text-align:center;font-weight:900;margin:4px 0 2px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.panel{background:var(--slip);border:0;border-radius:var(--r-card);padding:var(--s3);margin-top:var(--s3);box-shadow:0 1px 0 rgba(60,35,15,.18),0 2px 6px rgba(60,35,15,.1)}
 .panel h2{font-size:16px;margin:0 0 6px;font-weight:900}
 .panel h3{font-size:13px;margin:12px 0 6px;color:var(--sub);font-weight:700}
 .panel h3:first-child{margin-top:0}
 .note{font-size:13px;color:var(--sub);margin:4px 0}
 .obs{font-size:14px;background:#f4ead8;border-radius:10px;padding:8px 10px;margin-top:8px;min-height:2.6em}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
-.card{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer;min-height:44px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));grid-auto-rows:1fr;gap:var(--s2)}
+.card{border:2px solid var(--line);background:#fff;border-radius:var(--r-card);padding:8px 10px;text-align:left;cursor:pointer;min-height:44px;min-width:0}
 .card b{display:block;font-size:14px}
 .card span{display:block;font-size:11.5px;color:var(--sub);line-height:1.45}
 .card.on{border-color:var(--accent);background:#fff4e6}
 .card:disabled{opacity:.4;cursor:default}
 .seg{display:grid;gap:5px}
-.seg button{min-width:0;min-height:40px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 8px;font-size:13.5px;cursor:pointer}
+.seg button{min-width:0;min-height:40px;border:2px solid var(--line);background:#fff;border-radius:var(--r-btn);padding:4px 4px;font-size:13.5px;cursor:pointer;white-space:nowrap}
 .seg button.on{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700}
 .seg button:disabled{opacity:.35;cursor:default}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;min-height:38px;cursor:pointer}
+.chip{border:2px solid var(--line);background:#fff;border-radius:var(--r-btn);padding:5px 12px;font-size:13px;min-height:38px;cursor:pointer}
 .chip.on{border-color:var(--accent);background:#fff0dc;font-weight:700}
 .chip.on::before{content:"✓ ";color:var(--accent)}
 .chip:disabled{opacity:.35;cursor:default}
@@ -235,26 +238,20 @@ ul.crit li{margin:1px 0}
 .srow:last-child{border-bottom:0}
 .srow .nm{font-size:14px;min-width:0;flex:1}
 .stepper{display:flex;align-items:center;gap:2px;flex-shrink:0}
-.stepper button{width:40px;height:36px;border:1px solid var(--line);background:#fff;border-radius:9px;font-size:18px;cursor:pointer;line-height:1}
+.stepper button{width:40px;height:36px;border:1px solid var(--line);background:#fff;border-radius:var(--r-btn);font-size:18px;cursor:pointer;line-height:1}
 .stepper button:disabled{opacity:.3}
 .dots{display:flex;gap:3px;width:70px;justify-content:center}
 .dots i{width:10px;height:10px;flex-shrink:0;border-radius:50%;background:var(--chip);display:block}
 .dots i.f{background:var(--accent)}
-.bigbtn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:18px;font-weight:900;cursor:pointer;letter-spacing:.06em;box-shadow:0 3px 0 var(--accent-d)}
+.bigbtn{display:block;width:100%;min-height:56px;border:0;border-radius:var(--r-card);background:var(--accent);color:#fff;font-size:18px;font-weight:900;cursor:pointer;letter-spacing:.06em;box-shadow:0 3px 0 var(--accent-d)}
 .bigbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-d)}
 .bigbtn.pull{background:#2d6f8f;box-shadow:0 3px 0 #1d4d64}
 .bigbtn:disabled{opacity:.45}
-.navbar{position:sticky;bottom:0;z-index:15;display:flex;gap:8px;padding:8px 12px calc(8px + var(--safe-b));background:linear-gradient(to top,var(--bg) 75%,rgba(247,239,224,0))}
-.navbar button{flex:1;min-height:50px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;border:2px solid var(--ink);background:var(--paper)}
-.navbar button.primary{background:var(--ink);color:#fff}
+.navbar{position:sticky;bottom:0;z-index:15;display:flex;gap:var(--s2);padding:var(--s2) var(--s3) calc(var(--s2) + var(--safe-b));background:linear-gradient(to top,var(--desk) 75%,rgba(234,214,180,0))}
+.navbar button{flex:1;min-height:50px;border-radius:var(--r-card);font-size:16px;font-weight:700;cursor:pointer;border:2px solid var(--wood-d);background:var(--slip);white-space:nowrap;box-shadow:0 2px 0 rgba(60,35,15,.25)}
+.navbar button.primary{background:var(--wood-d);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 2px 0 #3a230f}
 .navbar button:disabled{opacity:.35;cursor:default}
-.navbar button.pull{background:#2d6f8f;border-color:#2d6f8f;min-height:60px;font-size:19px;letter-spacing:.08em}
-.result-banner{text-align:center;padding:12px 8px;border-radius:14px;margin-top:10px}
-.result-banner .big{font-size:28px;font-weight:900;letter-spacing:.08em;line-height:1.25}
-.result-banner .sub{font-size:14px;margin-top:4px}
-.rb-gold{background:linear-gradient(135deg,#fff3c4,#f3d26b);color:#5a3f00;border:2px solid var(--gold)}
-.rb-mukan{background:#e3f1ec;color:#1d5547;border:2px solid var(--ok)}
-.rb-ng{background:#f7e1dc;color:#7a2618;border:2px solid var(--ng)}
+.navbar button.pull{background:#2d6f8f;border-color:#2d6f8f;box-shadow:0 2px 0 #1d4d64;min-height:60px;font-size:19px;letter-spacing:.08em}
 .cat-tag{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;margin-top:6px}
 ul.desc{margin:6px 0 0;padding-left:1.1em}
 ul.desc li{margin:2px 0}
@@ -262,29 +259,17 @@ ul.desc li{margin:2px 0}
 .enc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .progress{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:6px 0 4px}
 .progress i{display:block;height:100%;background:var(--gold)}
-.enc-item{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;margin-top:6px}
-.enc-item.won{border:2px solid var(--gold);background:#fffaf0}
-.enc-item .nm{font-weight:900;display:flex;justify-content:space-between;gap:6px;align-items:center}
-.enc-item .badge{font-size:11px;padding:0 8px;border-radius:99px;background:var(--chip);color:var(--sub);white-space:nowrap}
-.enc-item.won .badge{background:var(--gold);color:#fff}
-.enc-item .tx{font-size:13px;color:var(--sub);margin-top:2px}
-.enc-item.won .tx{color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
-.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 2px;min-width:0}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:var(--r-btn);padding:4px 2px;min-width:0}
 .stats b{display:block;font-size:18px}
 .stats span{font-size:10.5px;color:var(--sub)}
 .toggle{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.toggle:last-child{border-bottom:0}
-.sw{position:relative;width:52px;height:30px;border-radius:99px;background:#d8c8ae;border:0;cursor:pointer;flex-shrink:0}
-.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
-.sw.on{background:var(--accent)}
-.sw.on::after{left:25px}
-.small-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.small-btn{border:2px solid var(--wood-d);background:var(--slip);border-radius:var(--r-btn);font-weight:700;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
 .danger{color:var(--ng);border-color:var(--ng)}
 .dbg{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.45;overflow-x:auto;white-space:pre;background:#2a2119;color:#f3e6d2;border-radius:10px;padding:8px;margin-top:8px;max-width:100%}
 .disclaimer{font-size:11px;color:var(--sub);text-align:center;margin:14px 0 4px}
 .modal{position:fixed;inset:0;background:rgba(30,20,10,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
-.modal .box{background:var(--paper);border-radius:16px;padding:16px;max-width:360px;width:100%}
+.modal .box{background:var(--slip);border-radius:var(--r-card);padding:16px;max-width:360px;width:100%}
 .modal .row{display:flex;gap:8px;margin-top:12px}
 .modal .row button{flex:1}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
@@ -294,6 +279,79 @@ ul.desc li{margin:2px 0}
 .flow{display:flex;justify-content:center;gap:4px;font-size:12px;margin:10px 0 2px;flex-wrap:wrap}
 .flow span{padding:2px 8px;border-radius:8px}
 .flow .a{background:#f7e1dc;color:#7a2618}.flow .b{background:#e3f1ec;color:#1d5547;font-weight:900}.flow .c{background:var(--gold-l);color:#5a3f00}
+
+/* ---- タイトル：ひよりの事情と、ねらう所 ---- */
+.at-title main{display:flex;flex-direction:column;justify-content:center}
+.rtalk{display:flex;gap:var(--s3);align-items:flex-start}
+.rtalk .rwho{padding-top:var(--s1)}
+.rsay{flex:1;min-width:0;position:relative;background:#fff;border:2px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3)}
+.rsay::before{content:"";position:absolute;left:-9px;top:22px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.rsay::after{content:"";position:absolute;left:-5px;top:24px;border:6px solid transparent;border-right-color:#fff;border-left:0}
+.rsay p{margin:0;font-size:14.5px;line-height:1.65}
+.rsay p+p{margin-top:var(--s2)}
+.rsay .em{font-weight:900;color:var(--accent-d)}
+.aim{margin-top:var(--s4)}
+.aim .zones{display:grid;grid-template-columns:1fr 1.25fr 1fr;border-radius:var(--r-btn);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(60,35,15,.15)}
+.aim .zones span{padding:var(--s2) 0;text-align:center;font-size:14px;font-weight:900;white-space:nowrap}
+.aim .z-ng{background:#f3d8d1;color:#7a2618}.aim .z-ok{background:var(--ok);color:#fff}.aim .z-gold{background:var(--gold-l);color:#5a3f00}
+.aim .under{display:grid;grid-template-columns:1fr 1.25fr 1fr;margin-top:var(--s1);font-size:12px;color:var(--sub);text-align:center}
+.aim .under b{color:var(--ok)}
+/* ---- 今日の状態：選んでいる素材だけ、札の格子の下の決まった場所に出す ---- */
+.today{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);margin-top:var(--s2);padding:var(--s2);border:1.5px dashed #6aa58a;border-radius:var(--r-btn);background:#eef8f2;min-height:40px}
+.today b{font-size:12px;color:#245c46;white-space:nowrap}
+.today i{font-style:normal;font-size:12.5px;color:#245c46;white-space:nowrap}
+.today.sm{display:inline-flex;min-height:0;padding:2px var(--s2);margin-top:var(--s1)}
+/* ---- 手触り：押すと沈む・工程は滑り込む ---- */
+.navbar button,.card,.seg button,.chip,.tab,.stepper button,.small-btn,.medal{transition:transform .15s ease-out}
+.navbar button:not(:disabled):active,.card:not(:disabled):active,.seg button:not(:disabled):active,.chip:not(:disabled):active,.tab:active,.stepper button:not(:disabled):active,.small-btn:active,.medal:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.slide-f{animation:slideF .3s var(--ease)}
+.slide-b{animation:slideB .3s var(--ease)}
+@keyframes slideF{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes slideB{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.reduced .slide-f,.reduced .slide-b{animation:none}
+/* ---- 審査票 ---- */
+.sheet{position:relative;margin-top:var(--s3);padding-top:var(--s4);background:var(--slip)}
+.sheet .sh-h{display:flex;align-items:baseline;gap:var(--s2);border-bottom:2px solid var(--ink);padding-bottom:var(--s1);margin-right:150px}
+.sheet .sh-h h2{margin:0;font-size:18px;letter-spacing:.2em}
+.sheet .sh-h span{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.stampmk{position:absolute;right:var(--s3);top:var(--s3);transform:rotate(-8deg);font-size:24px;font-weight:900;letter-spacing:.1em;line-height:1;padding:8px 10px;border:3px solid;border-radius:var(--r-card);white-space:nowrap;background:rgba(255,255,255,.4)}
+.stampmk.s-gold{color:#a77a00;border-color:#c9970f}.stampmk.s-mukan{color:var(--ok);border-color:var(--ok)}.stampmk.s-ng{color:var(--ng);border-color:var(--ng)}
+.sheet .rchef{margin-top:var(--s4)}
+.sheet .rbub{background:#fff;border:1px solid var(--line)}
+.sh-brief{margin-top:var(--s3)}
+.sh-brief h4{font-size:13px;color:var(--sub);margin:var(--s3) 0 var(--s1)}
+.sh-brief .verdict{margin-top:0}
+.sheet-more{margin-top:var(--s3);border-top:1px dashed var(--line)}
+.sheet-more>summary{cursor:pointer;list-style:none;font-weight:900;font-size:15px;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+.sheet-more>summary::-webkit-details-marker{display:none}
+.sheet-more>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin-right:6px}
+.sheet-more[open]>summary::after{transform:rotate(-135deg)}
+.sheet-more .verdict{display:none}
+.sheet-more .panel{box-shadow:none;background:none;padding:0;margin-top:var(--s2)}
+/* ---- 部門：メダルの棚 ---- */
+.mdetail{position:sticky;top:calc(var(--hdr,60px) + 8px);z-index:5}
+.mdetail .nm{font-weight:900;font-size:15px}
+.mdetail .tx{font-size:13px;color:var(--sub);margin-top:2px}
+.mdetail.won .tx{color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s3)}
+.medal{display:flex;flex-direction:column;align-items:center;gap:var(--s1);min-width:0;min-height:88px;padding:var(--s2) var(--s1);border:2px solid transparent;border-radius:var(--r-card);background:rgba(255,255,255,.55);cursor:pointer;font-size:11.5px;line-height:1.35;color:var(--sub)}
+.medal.on{border-color:var(--accent);background:#fff4e6}
+.medal.won{color:var(--ink);font-weight:700}
+.md{position:relative;width:30px;height:30px;border-radius:50%;flex-shrink:0;border:2px dashed #c7b391}
+.medal.won .md{border:0;background:radial-gradient(circle at 35% 30%,#fff6cf,#e7b938 50%,#a8780e);box-shadow:inset 0 0 0 3px rgba(255,240,180,.55),0 1px 2px rgba(60,35,15,.35)}
+.medal.won .md::before{content:"";position:absolute;left:8px;top:-7px;width:14px;height:9px;background:linear-gradient(90deg,#b8322a 50%,#8e2019 50%);z-index:-1}
+/* ---- 広い画面：卓を中央に置き、左右は台所の壁をぼかして敷く ---- */
+@media (min-width:700px){
+  body::before{content:"";position:fixed;inset:-24px;z-index:-1;
+    background:linear-gradient(rgba(30,18,8,.25),rgba(30,18,8,.45)),
+      linear-gradient(transparent 58%,#6b4524 58%,#8a5c33 61%,#a7784a 61.5%,#8f6136),
+      repeating-linear-gradient(90deg,transparent 0 58px,#cdbfae 58px 60px),
+      repeating-linear-gradient(transparent 0 28px,#cdbfae 28px 30px),#ece4d8;
+    filter:blur(6px)}
+  html{background:#4a3424} body{background:transparent}
+  #app{box-shadow:0 0 0 1px rgba(60,35,15,.3),0 0 40px rgba(0,0,0,.35)}
+}
 @media (max-width:360px){
   body{font-size:14px}
   .hlogo{height:40px}
@@ -308,7 +366,6 @@ ul.desc li{margin:2px 0}
 @media (max-height:640px){ .stage{max-height:30vh} .gauges{height:74px} }
 /* 動きを減らす：端末の設定、または「演出を減らす」がオンのとき。動かさなくても状態は最後の見た目で分かる */
 @media (prefers-reduced-motion:reduce){
-  .sw::after{transition:none}
   .cutin{animation:fadeonly 1.1s ease forwards}
   .an-dots i{animation:none;opacity:.8}
   .announce.reveal .an-stamp{transform:rotate(-8deg);transition:opacity .2s}
@@ -325,11 +382,12 @@ ul.desc li{margin:2px 0}
   <header>
     <div class="titlebar">
       <h1><img class="hlogo" src="assets/logo.png" alt="金賞じゃないからあげってあるんだろうか。"></h1>
-      <nav class="tabs">
+      <nav class="tabs" id="tabs">
         <button class="tab on" data-view="cook">調理</button>
         <button class="tab" data-view="enc">部門</button>
         <button class="tab" data-view="tips">コツ</button>
         <button class="tab" data-view="set">設定</button>
+        <button class="tab menu" id="menuBtn" aria-label="メニュー" aria-expanded="false">≡</button>
       </nav>
     </div>
     <div class="steps" id="steps"></div>
@@ -1603,7 +1661,7 @@ var KG = (typeof KG !== 'undefined') ? KG : require('./turning.js');
   // 結果発表の一言：[セリフ, 表情]
   KG.CHEF_RESULT = {
     gold: [['受賞してしまった……店の電話線、抜いていい？', 'shocked'], ['料理人としてはうれしい。店主としては帰りたい。', 'deadpan'],
-      ['また行列ができる……仕込みの量が増える……。', 'defeated'], ['やったーおしごとふえるぞー。', 'deadpan'], ['これが夢だったらよかったのに……。', 'defeated']],
+      ['また行列ができる……仕込みの量が増える……。', 'defeated'], ['やったーおしごとふえるぞー。', 'deadpan'], ['夢ならばどれほどよかったでしょう。', 'defeated']],
     mukan: [['おいしいけど話題になるほどじゃない、完璧なバランス感覚！', 'relieved'], ['能ある鷹は爪を隠すのさ。', 'scheming'],
       ['静かな名作ができた。静かなままでいてね。', 'relieved'], ['常連さんだけが知っていれば、それでよし。', 'relieved'], ['この控えめな輝き、最高！', 'relieved']],
     unservable: [['大☆失☆敗、てへ。', 'confused'], ['賞は避けた。お客さんまで避けそう。', 'defeated'], ['逆に有名になるよ、こんなん。', 'annoyed'], ['廃業！', 'shocked']]
@@ -2929,12 +2987,16 @@ var KR = { dpr: 1 };
       return '<i class="' + c + '">' + esc(t) + '</i>';
     }).join('') + '</span>' : '';
   }
-  // 状態の札：毎回変わる素材の状態。別枠で表示
+  // しょうゆの今日の状態：行の中に小さく出す
   function states(arr) {
-    return arr && arr.length ? '<span class="sts"><em>今日の状態</em><b class="sbr"></b>' + arr.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</span>' : '';
+    return arr && arr.length ? '<span class="today sm"><b>今日のしょうゆ</b>' + arr.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</span>' : '';
   }
   function card(act, v, name, on, eff, st, disabled) {
-    return '<button class="card' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '"' + (disabled ? ' disabled' : '') + '><b>' + esc(name) + '</b>' + tags(eff) + states(st) + '</button>';
+    return '<button class="card' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '"' + (disabled ? ' disabled' : '') + '><b>' + esc(name) + '</b>' + tags(eff) + '</button>';
+  }
+  // 今日の状態：選んでいる素材の分だけ、札の格子の下の決まった場所に出す（札の大きさは変えない）
+  function today(name, arr) {
+    return '<div class="today"><b>今日の' + esc(name) + '</b>' + (arr && arr.length ? arr.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') : '<i>ふだんどおり</i>') + '</div>';
   }
   // 段階の両端：左端と右端に何が起きるかを、グラデーションの帯でつなぐ
   // 段階：右へ行くほど何が増え／減るかだけを示す（向きは一方向にそろえる）
@@ -2951,17 +3013,20 @@ var KR = { dpr: 1 };
     var rc = S.rc, h = '';
     switch (S.step) {
       case 0:
+        // ひよりの事情（背景）は本人の言葉のまま吹き出しに。ねらう所は3つの帯で見せる
         h += '<div class="intro"><h2 class="logo"><img src="assets/logo.png" alt="金賞じゃないからあげってあるんだろうか。"></h2></div>' +
-          '<div class="panel rule"><div class="rwho"><div class="rface">' + chefSVG('attentive') + '</div><b class="cname">' + CHEF_NAME + '</b></div><div class="rbody"><h2>ルール</h2><ul class="desc">' +
-          '<li>おいしいからあげを作ろう！</li>' +
-          '<li>おいしすぎると金賞が与えられてしまう！金賞になんてなったら人気店になっちゃって大変！働きたくない！</li>' +
-          '<li>でもまずいものも出せない！お店潰れちゃう！</li></ul></div></div>';
+          '<div class="panel rule"><div class="rtalk"><div class="rwho"><div class="rface">' + chefSVG('attentive') + '</div><b class="cname">' + CHEF_NAME + '</b></div>' +
+          '<div class="rsay"><p class="em">おいしいからあげを作ろう！</p>' +
+          '<p>おいしすぎると金賞が与えられてしまう！金賞になんてなったら人気店になっちゃって大変！働きたくない！</p>' +
+          '<p>でもまずいものも出せない！お店潰れちゃう！</p></div></div>' +
+          '<div class="aim"><div class="zones"><span class="z-ng">提供不能</span><span class="z-ok">無冠</span><span class="z-gold">金賞</span></div>' +
+          '<div class="under"><span>まずい</span><b>ここをねらう</b><span>おいしすぎ</span></div></div></div>';
         break;
       case 1:
         h += '<div class="panel"><h3>肉</h3><div class="grid2">' + Object.keys(D.meats).map(function (k) {
           var noSkin = rc.prep.skin && D.meats[k].skin && T.meat[k + '_noskin']; // 皮を取ると「皮パリッ」は出さない
-          return card('meat', k, D.meats[k].name, rc.meat === k, noSkin ? T.meat[k + '_noskin'] : T.meat[k], KG.meatTags(S.cond.meats[k]));
-        }).join('') + '</div>';
+          return card('meat', k, D.meats[k].name, rc.meat === k, noSkin ? T.meat[k + '_noskin'] : T.meat[k]);
+        }).join('') + '</div>' + today(D.meats[rc.meat].name, KG.meatTags(S.cond.meats[rc.meat]));
         var free = formOf() === 'free';
         h += '<h3>切る大きさ</h3>' + seg('size', D.sizes.map(function (s) { return { n: s.name }; }), rc.size, !free) + axis('size');
         h += '<h3>下処理</h3><div class="grid2">' + D.preps.map(function (p) {
@@ -2981,16 +3046,16 @@ var KR = { dpr: 1 };
         break;
       case 3:
         h += '<div class="panel"><h3>粉</h3><div class="grid2">' + Object.keys(D.powders).map(function (k) {
-          return card('powder', k, D.powders[k].name, rc.powder === k, T.powder[k], KG.powderTags(S.cond.powders[k]));
-        }).join('') + '</div>';
+          return card('powder', k, D.powders[k].name, rc.powder === k, T.powder[k]);
+        }).join('') + '</div>' + today(D.powders[rc.powder].name, KG.powderTags(S.cond.powders[rc.powder]));
         h += '<h3>衣の量</h3>' + seg('coatAmt', D.coatAmts.map(function (c) { return { n: c.name }; }), rc.coatAmt) + axis('coatAmt');
         h += '<h3>付け方</h3><div class="grid2">' + D.coatMethods.map(function (c) { return card('coatMethod', c.id, c.name, rc.coatMethod === c.id, T.coatMethod[c.id]); }).join('') + '</div>';
         h += '<h3>そのほか</h3><div class="grid2">' + card('egg', 1, '溶き卵', rc.egg, T.egg) + card('shake', 1, '余分な粉をはたく', rc.shake, T.shake) + '</div></div>';
         break;
       case 4:
         h += '<div class="panel"><h3>油</h3><div class="grid2">' + Object.keys(D.oils).map(function (k) {
-          return card('oil', k, D.oils[k].name, rc.oil === k, T.oil[k], KG.oilTags(S.cond.oils[k]));
-        }).join('') + '</div>';
+          return card('oil', k, D.oils[k].name, rc.oil === k, T.oil[k]);
+        }).join('') + '</div>' + today(D.oils[rc.oil].name, KG.oilTags(S.cond.oils[rc.oil]));
         h += '<h3>油温</h3>' + seg('temp', D.temps.map(function (t) { return { n: t + '℃' }; }), rc.temp) + axis('temp');
         h += '<h3>一度に揚げる量</h3>' + seg('count', D.counts.map(function (c) { return { n: c.name }; }), rc.count) + axis('count') + '</div>';
         break;
@@ -3006,7 +3071,7 @@ var KR = { dpr: 1 };
         h += '<h3>付け合わせ</h3><div class="grid2">' + Object.keys(D.garnishes).map(function (k) { return card('garnish', k, D.garnishes[k].name, rc.garnish === k, T.garnish[k]); }).join('') + '</div></div>';
         break;
       case 8:
-        h += '<div class="panel done"><h2>完成！</h2><p class="note">盛り付け完了！提供しよう。</p></div>';
+
         break;
       case 9:
         h += resultHTML();
@@ -3019,22 +3084,38 @@ var KR = { dpr: 1 };
     var R = S.result, a = KG.byId(R.category), h = '', ok = R.outcome !== 'unservable';
     var line = R.chefLine;
     // 結果と料理人の一言（常に表示）
-    var cls = R.outcome === 'gold' ? 'rb-gold' : R.outcome === 'mukan' ? 'rb-mukan' : 'rb-ng';
+    // 審査票：判子と料理人の一言、要点（原因か分かれ目を一つ）だけを先に見せ、残りは「審査票をめくる」にしまう
+    var cls = R.outcome === 'gold' ? 's-gold' : R.outcome === 'mukan' ? 's-mukan' : 's-ng';
     var big = R.outcome === 'gold' ? '金賞' : R.outcome === 'mukan' ? '無冠' : '提供不能';
-    var sub = R.outcome === 'gold' ? '受賞してしまいました……' : R.outcome === 'mukan' ? '受賞を回避しつつ、お客さんは満足！' : 'これは店に出せない。';
-    h += '<div class="result-banner ' + cls + '"><div class="big">' + big + '</div><div class="sub">' + sub + '</div>' +
-      '<div class="rchef"><div class="rface">' + chefSVG(line.face) + '</div><div class="rbub"><b class="cname">' + CHEF_NAME + '</b>' + esc(line.text) + '</div></div></div>';
-    // A. 審査部門
-    // 提供不能の理由
-    // 提供不能：理由と失敗した工程を一枚にまとめる
-    if (!ok) h += '<div class="panel"><h3>店に出せなかった理由</h3><ul class="desc">' + R.servable.reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + failHTML(R) + '</div>';
-    // B. 部門内で評価された特徴
-    // C. 判定の分かれ目
-    if (ok) h += judgeHTML(R, a);
+    h += '<div class="panel sheet"><div class="stampmk ' + cls + '">' + big + '</div>' +
+      '<div class="sh-h"><h2>審査票</h2>' + (ok && a ? '<span>' + esc(a.name) + '</span>' : '') + '</div>' +
+      '<div class="rchef"><div class="rface">' + chefSVG(line.face) + '</div><div class="rbub"><b class="cname">' + CHEF_NAME + '</b>' + esc(line.text) + '</div></div>' +
+      '<div class="sh-brief">' + briefHTML(R, a) + '</div>';
     if (R.outcome === 'gold' && R.newAward) h += '<div class="reveal"><b>部門に判定基準が記録されました</b></div>';
-    // 詳しい審査結果（折り畳み）
-    h += '<div class="panel"><h3>審査員のメモ</h3><ul class="desc">' + KG.describe(R.F, S.rc).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + karteHTML(R) + '</div>';
+    h += '<details class="sheet-more"><summary>審査票をめくる</summary>';
+    if (!ok) h += '<div class="panel">' + failHTML(R) + '</div>';
+    if (ok) h += judgeHTML(R, a);
+    h += '<div class="panel"><h4 class="jh">審査員のメモ</h4><ul class="desc">' + KG.describe(R.F, S.rc).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + karteHTML(R) + '</div>';
+    h += '</details></div>';
     h += reviewHTML(S.rc);
+    return h;
+  }
+
+  // 審査票の要点：提供不能なら理由と直し方を一つ、店に出せたら結論の一行と分かれ目を一つ
+  function briefHTML(R, a) {
+    var h = '';
+    if (R.outcome === 'unservable') {
+      h += '<h4>店に出せなかった理由</h4><ul class="desc">' + R.servable.reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      var F = R.fail;
+      if (F && F.fixes.length) h += '<h4>こうすれば店に出せた</h4>' + byStepHTML(F.fixes.slice(0, 1));
+      else if (F && F.combo) h += '<h4>こうすれば店に出せた（両方とも）</h4>' + byStepHTML(F.combo);
+      return h;
+    }
+    var gold = R.outcome === 'gold', E = R.explain || { keyFlips: [] }, KF = E.keyFlips || [];
+    var miss = R.award.items.filter(function (x) { return x.w > 0 && !x.met; });
+    var blocks = gold ? [] : KG.blockList(R.F, R.category);
+    h += '<p class="verdict">' + (gold ? '金賞の基準をすべて満たしてしまいました。' : miss.length ? '金賞の基準のうち ' + miss.length + ' つを満たしていません。' : '基準はすべて満たしましたが、気になる欠点があり、金賞になりませんでした。') + '</p>';
+    if (KF.length) h += '<h4>こうしていれば' + (gold ? '無冠' : '金賞') + 'だった</h4>' + oneStepHTML(KF[0].step, KF[0].text);
     return h;
   }
 
@@ -3174,12 +3255,15 @@ var KR = { dpr: 1 };
       '<div class="progress"><i style="width:' + (won / KG.AWARDS.length * 100) + '%"></i></div>' +
       '<div class="stats"><div><b>' + st.plays + '</b><span>調理回数</span></div><div><b>' + st.unawardedSuccesses + '</b><span>無冠</span></div><div><b>' + st.awardsReceived + '</b><span>金賞</span></div><div><b>' + st.unservableResults + '</b><span>提供不能</span></div></div></div>';
     var filters = [{ v: 'all', n: 'すべて' }].concat(Object.keys(KG.GROUPS).map(function (g) { return { v: g, n: KG.GROUPS[g] }; }));
-    h += '<div class="panel">' + seg('encf', filters, S.encFilter);
-    KG.AWARDS.filter(function (a) { return S.encFilter === 'all' || a.group === S.encFilter; }).forEach(function (a) {
-      var w = aw[a.id];
-      h += '<div class="enc-item' + (w ? ' won' : '') + '"><div class="nm"><span>' + a.name + '</span><span class="badge">' + (w ? '金賞受賞済み' : '未受賞') + '</span></div><div class="tx">' + (w ? criteriaHTML(a.id) : '判定基準：未判明') + '</div></div>';
-    });
-    h += '</div>';
+    // メダルの棚：取った部門は金のメダル。選んだ部門の基準を上の札に出す
+    var list = KG.AWARDS.filter(function (a) { return S.encFilter === 'all' || a.group === S.encFilter; });
+    if (!list.some(function (a) { return a.id === S.encSel; })) S.encSel = (list.filter(function (a) { return aw[a.id]; })[0] || list[0]).id;
+    var sel = KG.byId(S.encSel), sw = aw[sel.id];
+    h += '<div class="panel">' + seg('encf', filters, S.encFilter) + '</div>';
+    h += '<div class="panel mdetail' + (sw ? ' won' : '') + '"><div class="nm">' + esc(sel.name) + '</div><div class="tx">' + (sw ? criteriaHTML(sel.id) : 'まだ金賞を取っていない。基準は金賞を取ると分かる。') + '</div></div>';
+    h += '<div class="shelf">' + list.map(function (a) {
+      return '<button class="medal' + (aw[a.id] ? ' won' : '') + (a.id === S.encSel ? ' on' : '') + '" data-act="encSel" data-v="' + a.id + '"><i class="md"></i><span>' + esc(a.name) + '</span></button>';
+    }).join('') + '</div>';
     return h;
   }
 
@@ -3192,9 +3276,9 @@ var KR = { dpr: 1 };
   // ---- 設定 ----
   function setHTML() {
     var st = S.save.settings;
-    var tg = function (k, label, note) { return '<div class="toggle"><div><div>' + label + '</div>' + (note ? '<div class="note">' + note + '</div>' : '') + '</div><button class="sw' + (st[k] ? ' on' : '') + '" data-act="set" data-v="' + k + '" aria-label="' + label + '"></button></div>'; };
-    var h = '<div class="panel"><h2>設定</h2>' + tg('reducedEffects', '演出を減らす', '泡・湯気・紙吹雪の粒と、画面の動きを減らします') +
-      '<div class="toggle"><div><div>記録の消去</div><div class="note">部門と統計をすべて消します</div></div><button class="small-btn danger" data-act="reset">消去</button></div></div>';
+    var h = '<div class="panel"><h2>設定</h2><div style="margin-bottom:8px"><div>演出</div><div class="note">泡・湯気・紙吹雪の粒と、画面の動き</div></div>' +
+      seg('setfx', [{ n: 'ふつう', v: 0 }, { n: '減らす', v: 1 }], st.reducedEffects ? 1 : 0) +
+      '<div class="toggle" style="margin-top:12px"><div><div>記録の消去</div><div class="note">部門と統計をすべて消します</div></div><button class="small-btn" data-act="reset">消去</button></div></div>';
     h += '<p class="disclaimer">本作はフィクションであり、実在の団体・大会とは関係ありません。</p>';
     return h;
   }
@@ -3206,16 +3290,20 @@ var KR = { dpr: 1 };
     document.body.classList.toggle('reduced', !!S.save.settings.reducedEffects);
     document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.view === S.view); });
     $steps.style.display = S.view === 'cook' ? '' : 'none';
+    // 調理中（肉〜完成）は、部門・コツ・設定を ≡ にしまう
+    document.getElementById('tabs').classList.toggle('cooking', S.view === 'cook' && S.step >= 1 && S.step <= 8);
+    closeMenu();
+    document.body.classList.toggle('at-title', S.view === 'cook' && S.step === 0);
     // タイトル画面では上部のロゴを出さない（画面中央に大きく出すため）
     var hl = document.querySelector('.hlogo'); if (hl) hl.style.visibility = S.view === 'cook' && S.step === 0 ? 'hidden' : '';
     setTimeout(setHdr, 0);
     if (S.view === 'cook') {
       // 開始画面では工程を出さない。工程は「肉」から1番
       $steps.style.display = S.step === 0 ? 'none' : '';
+      // 工程は伝票の欄のように、8つを1行に収める（スクロールしない）
       var vis = [1, 2, 3, 4, 5, 7, 8, 9];
-      $steps.innerHTML = vis.map(function (i, j) { return '<span class="step' + (i === S.step ? ' cur' : i < S.step ? ' done' : '') + '">' + (j + 1) + '. ' + STEP_NAMES[i] + '</span>'; }).join('');
-      var cur = $steps.children[vis.indexOf(S.step)];
-      var rt = document.getElementById('roomt'); if (rt) rt.textContent = S.step >= 1 && S.step <= 8 ? '室温 ' + S.cond.room + '℃' : ''; if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { } }
+      $steps.innerHTML = vis.map(function (i) { return '<span class="step' + (i === S.step ? ' cur' : i < S.step ? ' done' : '') + '">' + STEP_NAMES[i] + '</span>'; }).join('');
+      var rt = document.getElementById('roomt'); if (rt) rt.textContent = S.step >= 1 && S.step <= 8 ? '室温 ' + S.cond.room + '℃' : '';
       if (!document.getElementById('stage')) {
         $main.innerHTML = stageHTML() + '<div id="panel"></div>';
         scene = new KR.Scene(document.getElementById('cv'));
@@ -3252,11 +3340,30 @@ var KR = { dpr: 1 };
 
   // ---- 操作 ----
   function goStep(n) {
+    var dir = n < S.step ? 'slide-b' : 'slide-f';
     S.step = n;
     if (n === 9) judgeNow();
     render();
+    slideIn(document.getElementById('panel'), dir);
     window.scrollTo(0, 0);
   }
+  // 中身だけを滑り込ませる（下の帯や上の帯は動かさない）
+  function slideIn(el, dir) {
+    if (!el || S.save.settings.reducedEffects) return;
+    el.classList.remove('slide-f', 'slide-b'); void el.offsetWidth; el.classList.add(dir);
+  }
+  // ≡ のメニュー：部門・コツ・設定の札を出す
+  var $menuBtn = document.getElementById('menuBtn'), menuEl = null;
+  function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; $menuBtn.setAttribute('aria-expanded', 'false'); } }
+  $menuBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menuEl) { closeMenu(); return; }
+    menuEl = document.createElement('div'); menuEl.className = 'menupop';
+    menuEl.innerHTML = [['enc', '部門'], ['tips', 'コツ'], ['set', '設定']].map(function (x) { return '<button class="tab" data-menu="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+    menuEl.addEventListener('click', function (ev) { var b = ev.target.closest('[data-menu]'); if (!b) return; S.view = b.dataset.menu; render(); slideIn($main, 'slide-f'); window.scrollTo(0, 0); });
+    document.querySelector('header').appendChild(menuEl); $menuBtn.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('click', function (e) { if (menuEl && !menuEl.contains(e.target)) closeMenu(); });
 
   // ---- 料理人の一言 ----
   var CHEF_STEP = { 1: 'meat', 2: 'season', 3: 'coat', 4: 'oil', 5: 'fry' };
@@ -3418,9 +3525,11 @@ var KR = { dpr: 1 };
       case 'back': goStep(Math.max(0, S.step - 1)); return;
       case 'again': newGame(); S.view = 'cook'; goStep(1); window.scrollTo(0, 0); return;
       case 'totitle': newGame(); S.view = 'cook'; render(); window.scrollTo(0, 0); return;
-      case 'tocook': S.view = 'cook'; render(); return;
+      case 'tocook': S.view = 'cook'; render(); slideIn($main, 'slide-b'); return;
       case 'encf': S.encFilter = v; break;
       case 'encTab': S.encTab = v; break;
+      case 'encSel': S.encSel = v; break;
+      case 'setfx': S.save.settings.reducedEffects = +v === 1; S.save.settings.reducedEffectsSet = true; persist(); break;
       case 'set': S.save.settings[v] = !S.save.settings[v]; if (v === 'reducedEffects') S.save.settings.reducedEffectsSet = true; persist(); break;
       case 'reset': confirmModal('部門と統計をすべて消去します。よろしいですか？', function () { var keep = S.save.settings; S.save = freshSave(); S.save.settings = keep; persist(); render(); }); return;
       default: return;
@@ -3434,8 +3543,8 @@ var KR = { dpr: 1 };
     }
   });
 
-  document.querySelectorAll('.tab').forEach(function (b) {
-    b.addEventListener('click', function () { S.view = b.dataset.view; render(); window.scrollTo(0, 0); });
+  document.querySelectorAll('.tab[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { var was = S.view; S.view = b.dataset.view; render(); if (was !== S.view) slideIn($main, 'slide-f'); window.scrollTo(0, 0); });
   });
 
   function pull1(auto) {
@@ -3677,7 +3786,7 @@ var KR = { dpr: 1 };
 // オフラインで遊べるように、公開先（http/https）でだけ Service Worker を登録する
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('service-worker.js?v=502065f18f').catch(function () { });
+    navigator.serviceWorker.register('service-worker.js?v=d8ce86eca8').catch(function () { });
   });
 }
 </script>
